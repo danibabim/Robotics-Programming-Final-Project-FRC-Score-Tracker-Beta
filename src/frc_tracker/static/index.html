@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d1a">
+  <title>FRC Score Tracker · REBUILT 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111a30'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffc933'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M20 2 35 10.5v19L20 38 5 29.5v-19z" fill="#16213d" stroke="#3b4a75" stroke-width="1.5"/>
+      <circle cx="20" cy="20" r="8" fill="#ffc933"/>
+      <path d="M13.5 17.5c3 1 6.500 1 9.500 0M13 22c3.500 1.200 7.500 1.200 11 0" stroke="#b78900" stroke-width="1.200" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>FRC Score Tracker</h1>
+      <p id="eventLine">REBUILT · 2026 season</p>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" class="tab-btn active" data-tab="live" aria-selected="true">Live match</button>
+    <button role="tab" class="tab-btn" data-tab="matches" aria-selected="false">Matches <span class="count" id="matchCount">0</span></button>
+    <button role="tab" class="tab-btn" data-tab="rankings" aria-selected="false">Rankings</button>
+    <button role="tab" class="tab-btn" data-tab="setup" aria-selected="false">Setup &amp; rules</button>
+  </nav>
+
+  <div class="conn ok" id="conn" title="Connection to the scoring server"><span class="pulse"></span><span id="connText">Connected</span></div>
+</header>
+
+<main>
+  <!-- ───────────── LIVE MATCH ───────────── -->
+  <section id="tab-live" class="tab-panel active" role="tabpanel">
+    <div class="scoreboard">
+      <div class="sb-side red">
+        <span class="sb-label">Red</span>
+        <span class="sb-score" id="sbRed">0</span>
+        <span class="sb-rp" id="sbRedRp"></span>
+      </div>
+
+      <div class="sb-center">
+        <div class="clock-phase" id="clockPhase">Ready</div>
+        <div class="clock" id="clock">2:40</div>
+        <div class="clock-controls">
+          <button class="btn primary" id="clockToggle">Start</button>
+          <button class="btn ghost" id="clockReset" title="Reset the clock to the start of Auto">Reset clock</button>
+        </div>
+      </div>
+
+      <div class="sb-side blue">
+        <span class="sb-label">Blue</span>
+        <span class="sb-score" id="sbBlue">0</span>
+        <span class="sb-rp" id="sbBlueRp"></span>
+      </div>
+
+      <div class="ribbon-wrap">
+        <div class="ribbon" id="ribbon" role="group" aria-label="Match timeline. Choose where FUEL taps are recorded."></div>
+        <div class="ribbon-key">
+          <span><i class="pip red on"></i> Red HUB active</span>
+          <span><i class="pip blue on"></i> Blue HUB active</span>
+          <span class="muted">Tap a segment to record FUEL there</span>
+        </div>
+      </div>
+
+      <div class="tie-banner" id="tieBanner" hidden>
+        <strong>Auto FUEL is tied.</strong> Which HUB is inactive first?
+        <button class="chip red" data-pick="red">Red</button>
+        <button class="chip blue" data-pick="blue">Blue</button>
+      </div>
+    </div>
+
+    <div class="alliances" id="alliances"></div>
+
+    <div class="savebar">
+      <label class="match-no">Match
+        <input id="matchNumber" inputmode="numeric" min="1" max="999" type="number" value="1">
+      </label>
+      <button class="btn" id="undo" disabled title="Undo the last tap">↶ Undo</button>
+      <button class="btn ghost" id="newMatch">Clear scores</button>
+      <button class="btn primary big" id="saveMatch">Save match</button>
+    </div>
+  </section>
+
+  <!-- ───────────── MATCHES ───────────── -->
+  <section id="tab-matches" class="tab-panel" role="tabpanel" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Match results</h2>
+        <p class="muted">Every saved match, newest number last. Rankings are built from these.</p>
+      </div>
+      <a class="btn" href="/api/export.csv" download>Export CSV</a>
+    </div>
+    <div class="card table-wrap"><table class="grid" id="matchTable"></table></div>
+  </section>
+
+  <!-- ───────────── RANKINGS ───────────── -->
+  <section id="tab-rankings" class="tab-panel" role="tabpanel" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Team rankings</h2>
+        <p class="muted">Sorted by average ranking points, then average match score.</p>
+      </div>
+    </div>
+    <div class="podium" id="podium"></div>
+    <div class="card table-wrap"><table class="grid" id="rankTable"></table></div>
+  </section>
+
+  <!-- ───────────── SETUP & RULES ───────────── -->
+  <section id="tab-setup" class="tab-panel" role="tabpanel" hidden>
+    <div class="two-col">
+      <div class="card pad">
+        <h2>Event setup</h2>
+        <label class="field">Event name
+          <input id="eventName" maxlength="80" placeholder="e.g. Los Angeles District Event">
+        </label>
+        <label class="field">Bonus ranking point thresholds
+          <select id="preset"></select>
+        </label>
+        <div class="thresholds">
+          <label>Energized <small>FUEL</small><input id="thEnergized" type="number" min="1" max="9999"></label>
+          <label>Supercharged <small>FUEL</small><input id="thSupercharged" type="number" min="1" max="9999"></label>
+          <label>Traversal <small>tower pts</small><input id="thTraversal" type="number" min="1" max="9999"></label>
+        </div>
+        <p class="muted small" id="presetHint"></p>
+
+        <h3>Event data</h3>
+        <div class="btn-row">
+          <button class="btn" id="loadDemo">Load demo data</button>
+          <button class="btn danger" id="clearAll">Clear all matches</button>
+        </div>
+        <p class="muted small">Demo data is fictional (teams 1001–1018). Clearing can't be undone.</p>
+      </div>
+
+      <div class="card pad" id="rulesCard">
+        <h2>Scoring reference</h2>
+        <div id="rulesBody"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<datalist id="teamList"></datalist>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<template id="allianceTpl">
+  <article class="alliance">
+    <header class="alliance-head">
+      <div class="side-label"><span class="dot"></span><h2 data-role="name"></h2></div>
+      <div class="hub-state" data-role="hub">HUB</div>
+    </header>
+
+    <div class="teams" data-role="teams"></div>
+
+    <section class="block">
+      <div class="block-head">
+        <h3>FUEL into HUB</h3>
+        <div class="fuel-now"><span data-role="segName"></span> <b data-role="fuelNow">0</b></div>
+      </div>
+      <div class="tap-row">
+        <button class="btn ghost" data-fuel="-1" aria-label="Remove 1 FUEL">−1</button>
+        <button class="btn fuel big" data-fuel="1">+1</button>
+        <button class="btn fuel" data-fuel="5">+5</button>
+        <button class="btn fuel" data-fuel="10">+10</button>
+      </div>
+      <div class="segs" data-role="segs"></div>
+      <p class="inactive-note" data-role="inactiveNote" hidden>This HUB is inactive right now. FUEL entered here scores 0.</p>
+    </section>
+
+    <section class="block">
+      <h3>Tower</h3>
+      <div class="row">
+        <span>Auto: robots at Level 1 <small>15 pts each, max 2</small></span>
+        <div class="stepper" data-field="auto_tower" data-max="2">
+          <button aria-label="Fewer">−</button><output>0</output><button aria-label="More">+</button>
+        </div>
+      </div>
+      <div class="robots" data-role="robots"></div>
+    </section>
+
+    <section class="block">
+      <h3>Fouls committed <small>points go to the other alliance</small></h3>
+      <div class="row">
+        <span>Minor <small>5 pts</small></span>
+        <div class="stepper" data-field="minor_fouls" data-max="99">
+          <button aria-label="Fewer">−</button><output>0</output><button aria-label="More">+</button>
+        </div>
+      </div>
+      <div class="row">
+        <span>Major <small>15 pts</small></span>
+        <div class="stepper" data-field="major_fouls" data-max="99">
+          <button aria-label="Fewer">−</button><output>0</output><button aria-label="More">+</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block breakdown" data-role="breakdown"></section>
+    <section class="block rp" data-role="rp"></section>
+  </article>
+</template>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
