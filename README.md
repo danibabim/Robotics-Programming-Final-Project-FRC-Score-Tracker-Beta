@@ -14,7 +14,7 @@ A live match scorer, event log and rankings table for **REBUILT**, the 2026 FIRS
 
 ## Demo video
 
-_Link to the 2 to 5 minute demo video goes here._
+[Watch the 4 minute demo video](https://github.com/danibabim/Robotics-Programming-Final-Project-FRC-Score-Tracker-Beta/blob/main/demo/FRC-Score-Tracker-Demo.mp4). It shows live scoring, the rankings, the tests, and a bug that broke and how it was fixed.
 
 ## Features
 
