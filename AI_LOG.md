@@ -22,7 +22,7 @@ One entry per meaningful use of AI. The tool was Claude (Anthropic) every time. 
 - **Kept:** The overall structure. The page asks the Python server to do all scoring so the rules exist in one place.
 - **Changed:** After looking at screenshots it fixed a bug where the "Auto FUEL is tied" prompt appeared on a blank match (see TESTING.md, bug 1).
 - **Rejected:** Scoring in JavaScript in the browser, because there would be two copies of the rules to keep in sync (see DESIGN.md, approach 1).
-- **Mine:** I ran the app and the tests on my own computer and looked at how the page works. The one thing I changed was the run and test commands. My school PC blocked the `frc-tracker` command, so I use `python -m frc_tracker` and `python -m pytest` now.
+- **Mine:** I ran the app and the tests on my own computer and looked at how the page works. The one thing I changed was the run and test commands. My Windows PC blocked the `frc-tracker` command, so I use `python -m frc_tracker` and `python -m pytest` now.
 
 ## 3. Testing against real matches
 
@@ -67,7 +67,7 @@ Each entry below is a real problem from this project: what went wrong, how it wa
 - **How it was found:** The command never returned, and the code showed that `__main__` ran the server at import time.
 - **Fix:** `__init__.py` was reduced to a docstring and version. The start-up code moved into `cli.py` with a `main()` function, and the `frc-tracker` script entry point now points to `frc_tracker.cli:main`.
 
-### 8. The `frc-tracker` command was blocked on a school PC
+### 8. The `frc-tracker` command was blocked on Windows
 
 - **Date:** 2026-12-13
 - **Problem:** `uv run frc-tracker --demo` failed with "Application Control policy has blocked this file (os error 4551)".

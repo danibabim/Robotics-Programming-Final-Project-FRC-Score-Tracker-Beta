@@ -4,7 +4,7 @@
 
 | Person | Component | Main PRs / commits | Hardest problem they solved |
 |---|---|---|---|
-| Daniyel | Scoring engine, server, web page, tests and docs | PR #2 (code), PR #3 (docs) | The hardest part was getting uv and git working on my school-issued PC. uv wasn't recognized until I fixed my PATH, and the `frc-tracker` command was blocked by Windows, so I switched to `python -m frc_tracker`. I also had to install git and set my name and email before I could commit and push. |
+| Daniyel | Scoring engine, server, web page, tests and docs | PR #2 (code), PR #3 (docs) | The hardest part was getting uv and git working on my Windows PC. uv wasn't recognized until I fixed my PATH, and the `frc-tracker` command was blocked by Windows, so I switched to `python -m frc_tracker`. I also had to install git and set my name and email before I could commit and push. |
 
 Add one row per team member. If you worked alone, keep a single row and list every component you own (scoring engine, server, web page, tests, docs).
 
