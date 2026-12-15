@@ -12,7 +12,7 @@ One entry per meaningful use of AI. The tool was Claude (Anthropic) every time. 
 - **Kept:** All the point values and the timeline.
 - **Changed:** It noticed that California became a district state in 2026, so the default thresholds are the district ones. It also saw some event pages showing different bonus thresholds than the manual's table, so thresholds became editable instead of fixed.
 - **Rejected:** Nothing.
-- **Mine:** _How did you check these numbers yourself?_
+- **Mine:** I did not look up every point value in the Game Manual myself. I checked them by running the tests that replay real 2026 matches. The scores matched FIRST's official results, so I trust the rules in the code.
 
 ## 2. Designing and writing the project
 
@@ -22,7 +22,7 @@ One entry per meaningful use of AI. The tool was Claude (Anthropic) every time. 
 - **Kept:** The overall structure. The page asks the Python server to do all scoring so the rules exist in one place.
 - **Changed:** After looking at screenshots it fixed a bug where the "Auto FUEL is tied" prompt appeared on a blank match (see TESTING.md, bug 1).
 - **Rejected:** Scoring in JavaScript in the browser, because there would be two copies of the rules to keep in sync (see DESIGN.md, approach 1).
-- **Mine:** _Which parts have you read line by line? Which did you change?_
+- **Mine:** I ran the app and the tests on my own computer and looked at how the page works. The one thing I changed was the run and test commands. My school PC blocked the `frc-tracker` command, so I use `python -m frc_tracker` and `python -m pytest` now.
 
 ## 3. Testing against real matches
 
@@ -31,7 +31,7 @@ One entry per meaningful use of AI. The tool was Claude (Anthropic) every time. 
 - **What it produced:** 52 tests, including three that replay real 2026 qualification matches from FIRST's public results and check the exact final scores.
 - **Kept:** All of them.
 - **Corrected:** Its first version of a standings test had the wrong expected ranking (it forgot Team 3 only played the winning match). The code was right, the test was wrong, and it was fixed (TESTING.md, bug 2).
-- **Mine:** _Can you explain why a test built from real match data is stronger than one built from numbers you made up?_
+- **Mine:** Real match scores come from the official results, so if my code gets the same score, the rules are probably right. If I make up the numbers, the test only proves the code matches what I expected, and I could be wrong about the rules.
 
 ## 4. Undo button, team suggestions and a rubric check
 
@@ -40,7 +40,7 @@ One entry per meaningful use of AI. The tool was Claude (Anthropic) every time. 
 - **What it produced:** An Undo button (remembers the last 60 changes), team-number suggestions, and the TESTING.md, CONTRIBUTING.md and expanded DESIGN.md. It also loosened the `uv_build` version range in `pyproject.toml` so newer versions of uv can build the project.
 - **Kept:** All of it.
 - **Rejected:** Nothing yet.
-- **Mine:** _What did you change after reading the rubric?_
+- **Mine:** After the rubric check I added TESTING.md, CONTRIBUTING.md and a longer DESIGN.md. I also filled in my name, my PRs and my hardest problem in CONTRIBUTING.md, and changed the run commands so they work on my PC.
 
 ## Problems found while building, and how they were fixed
 
