@@ -4,7 +4,7 @@
 
 ```bash
 uv sync
-uv run pytest
+uv run python -m pytest
 ```
 
 Expected result: `52 passed`. Dependencies are pinned in `uv.lock`, so anyone running this gets the same versions. The tests use temporary folders and a random free port, so they never touch your event data.
@@ -32,7 +32,7 @@ If the HUB activation rule or a point value were wrong, these would fail.
 
 Use this to check the page, since the front end has no automated tests. It replays OHNEW qualification 26.
 
-1. Start the app with an empty event: `uv run frc-tracker --data data/test.json`
+1. Start the app with an empty event: `uv run python -m frc_tracker --data data/test.json`
 2. Open http://localhost:8000. Leave the clock stopped.
 3. On the ribbon, tap a segment, then tap +10 / +5 / +1 on that alliance to enter these FUEL counts:
 

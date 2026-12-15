@@ -4,7 +4,7 @@
 
 | Person | Component | Main PRs / commits | Hardest problem they solved |
 |---|---|---|---|
-| _Your name_ | _e.g. Scoring engine and tests_ | _Link the PR or commit_ | _Write this in your own words_ |
+| Daniyel | Scoring engine, server, web page, tests and docs | PR #2 (code), PR #3 (docs) | The hardest part was getting uv and git working on my school-issued PC. uv wasn't recognized until I fixed my PATH, and the `frc-tracker` command was blocked by Windows, so I switched to `python -m frc_tracker`. I also had to install git and set my name and email before I could commit and push. |
 
 Add one row per team member. If you worked alone, keep a single row and list every component you own (scoring engine, server, web page, tests, docs).
 
@@ -12,8 +12,8 @@ Add one row per team member. If you worked alone, keep a single row and list eve
 
 ## Working on the project
 
-- **Run it:** `uv run frc-tracker --demo`, then open http://localhost:8000
-- **Test it:** `uv run pytest` must pass before you open a PR
+- **Run it:** `uv run python -m frc_tracker --demo`, then open http://localhost:8000
+- **Test it:** `uv run python -m pytest` must pass before you open a PR
 - **Branches:** one branch per feature, named like `feature/short-name`
 - **PRs:** describe what changed and why, link the issue with `Closes #<number>`, and reply to every review comment
 - **Game rules:** point values live only in `src/frc_tracker/rules.py`. Change the rule there, add or update a test in `tests/test_scoring.py`, and cite the Game Manual section in the PR.
