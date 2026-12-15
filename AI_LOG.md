@@ -42,6 +42,52 @@ One entry per meaningful use of AI. The tool was Claude (Anthropic) every time. 
 - **Rejected:** Nothing yet.
 - **Mine:** _What did you change after reading the rubric?_
 
+## Problems found while building, and how they were fixed
+
+Each entry below is a real problem from this project: what went wrong, how it was found, and how it was fixed.
+
+### 5. "Auto FUEL is tied" banner showed on a blank match
+
+- **Date:** 2026-12-12
+- **Problem:** The tie-break prompt appeared on a brand-new match where nothing had been entered (0 to 0 auto FUEL).
+- **How it was found:** Looking at screenshots of the live-match page. A blank match should not ask about a tie.
+- **Fix:** `renderResult` in `app.js` now shows the banner only when auto FUEL is greater than 0 and the alliances are tied. Logged as TESTING.md bug 1.
+
+### 6. A standings test expected the wrong ranking
+
+- **Date:** 2026-12-12
+- **Problem:** `test_standings.py` failed. The test said Team 1 should rank first.
+- **How it was found:** The failing test was worked through by hand. Team 3 had an average of 3.0 ranking points per match because it only played the winning match, so it correctly ranked above Team 1.
+- **Fix:** The code was right and the test was wrong, so the test's expected order was corrected. Logged as TESTING.md bug 2.
+
+### 7. Importing the package started a web server
+
+- **Date:** 2026-12-12
+- **Problem:** A command that only imported `frc_tracker.__main__` started the server and hung.
+- **How it was found:** The command never returned, and the code showed that `__main__` ran the server at import time.
+- **Fix:** `__init__.py` was reduced to a docstring and version. The start-up code moved into `cli.py` with a `main()` function, and the `frc-tracker` script entry point now points to `frc_tracker.cli:main`.
+
+### 8. The `frc-tracker` command was blocked on a school PC
+
+- **Date:** 2026-12-13
+- **Problem:** `uv run frc-tracker --demo` failed with "Application Control policy has blocked this file (os error 4551)".
+- **How it was found:** The error message pasted from PowerShell. Windows policy was blocking the small launcher program that uv generates for the script.
+- **Fix:** Run the app through Python itself: `uv run python -m frc_tracker --demo` and `uv run python -m pytest`. README.md, TESTING.md and CONTRIBUTING.md now show that form.
+
+### 9. Windows setup errors (uv, folder, git identity)
+
+- **Date:** 2026-12-13
+- **Problem:** `uv` was not recognized, `uv sync` said "No pyproject.toml found", and `git commit` said "Author identity unknown".
+- **How it was found:** Each came from the error text in PowerShell. uv had been installed but its folder was not on PATH. The terminal was open in `C:\Users\danie` instead of the project folder. Git had no name or email set.
+- **Fix:** Added `C:\Users\danie\.local\bin` to PATH for the session, opened PowerShell in the project folder, and ran `git config --global user.name` and `user.email`.
+
+### 10. uv build version range and lock file
+
+- **Date:** 2026-12-13
+- **Problem:** `pyproject.toml` pinned `uv_build` to a range that did not include the newest uv, and `uv.lock` could not be created in the AI's offline workspace.
+- **How it was found:** The installed uv was 0.13.15, which was newer than the original range allowed.
+- **Fix:** Widened the range to `uv_build>=0.9,<0.14`, and the project owner ran `uv sync` on their own computer to create `uv.lock`.
+
 ---
 
 ## Before I submit

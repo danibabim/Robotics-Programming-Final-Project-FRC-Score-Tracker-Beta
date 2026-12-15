@@ -37,7 +37,7 @@ You need [uv](https://docs.astral.sh/uv/) (or just Python 3.11+).
 ```bash
 git clone <your-repo-url>
 cd FRC-Score-Tracker
-uv run frc-tracker --demo
+uv run python -m frc_tracker --demo
 ```
 
 Then open <http://localhost:8000>. The `--demo` flag fills an empty event with fictional matches so you can look around; leave it off for a real event.
@@ -55,7 +55,7 @@ Without uv: `PYTHONPATH=src python -m frc_tracker --demo`.
 ### Using it at an event
 
 ```bash
-uv run frc-tracker --host 0.0.0.0 --port 8000 --data data/my-event.json
+uv run python -m frc_tracker --host 0.0.0.0 --port 8000 --data data/my-event.json
 ```
 
 Tablets on the same Wi-Fi can then open `http://<your-laptop-ip>:8000`. There is no password, so only do this on a network you trust. Each event is one JSON file, so keep a separate `--data` file per event.
@@ -118,7 +118,7 @@ The page talks to these endpoints, and you can too.
 ## Tests
 
 ```bash
-uv run pytest
+uv run python -m pytest
 ```
 
 See [TESTING.md](TESTING.md) for what is covered, a manual end-to-end check, and the bugs found along the way.
